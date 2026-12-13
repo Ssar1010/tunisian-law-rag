@@ -46,8 +46,10 @@ official source.
   conversion). No evaluation question may rely on it.
 - Quoted headings of other laws (for example "Article 78" of the Insurance
   Code quoted inside decree-law 2011-117) look like real headings. The
-  parser folds them into the preceding article. One fold (decree-law
-  2011-117, article 10) has not been checked by hand yet.
+  parser folds them into the preceding article. The folds in decree-law
+  2011-117 (articles 9 and 10) were checked by hand: they quote amended
+  articles of the Insurance Code. The quoted headings still appear as
+  "######" lines inside the article text; the cleaning step must handle them.
 - Corrupted "%" signs: in decree-law 2011-100 (not in the corpus), "%" appeared
   as "?" in numbers. A scan (`src/scan_corruption.py`) found no "?" at all in
   the 7 corpus laws, but 327 of the 591 Arabic files contain a digit followed
