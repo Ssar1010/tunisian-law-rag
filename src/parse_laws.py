@@ -99,12 +99,47 @@ def parse_law(path):
             current["text"] += line + "\n"
     return articles, folded
 
+FOOTNOTE_TITLE = re.compile(r"^\(?\d+\)\s*الأعمال التحضيرية")   # "(1) الأعمال التحضيرية :" or "1) ..."
+
+
+def clean_article(article, is_last, removed):
+    """Remove footnotes (everywhere) and the closing tail (last article only).
+    Everything removed is appended to `removed` so we can review it."""
+    kept, skip_vote = [], False
+    for line in article["text"].split("\n"):
+        if skip_vote:                                   # line right after a footnote title
+            skip_vote = False
+            if line.startswith("مداولة"):               # the parliament-vote line
+                removed.append((article["label"], "vote_line", line))
+                continue
+        if FOOTNOTE_TITLE.match(line):
+            removed.append((article["label"], "footnote_title", line))
+            skip_vote = True
+            continue
+        kept.append(line)
+    text = "\n".join(kept)
+    if is_last:                                         # cut the closing tail from "ينشر هذا "
+        pos = text.find("ينشر هذا ")
+        if pos >= 0:
+            removed.append((article["label"], "closing_tail", text[pos:]))
+            text = text[:pos]
+    article["text"] = text.strip() + "\n"
 
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for rel in LAWS:
         path = ROOT / rel
         arts, folded = parse_law(path)
+        removed = []
+        for i, a in enumerate(arts):
+            clean_article(a, i == len(arts) - 1, removed)
+        for label, kind, fragment in removed:
+            print(f"   removed [{kind}] in {label}: {fragment[:70]!r} ({len(fragment)} chars)")
+        # Drop articles that are empty after cleaning (e.g. a pure "published in the JORT" article).
+        empty = [a for a in arts if not a["text"].strip()]
+        arts = [a for a in arts if a["text"].strip()]
+        for a in empty:
+            print(f"   dropped empty article: {a['label']} (position {a['position']})")
         labels = [a["label"] for a in arts]
         dup = [k for k, v in Counter(labels).items() if v > 1]
         nums = {a["number"] for a in arts if a["number"] is not None}

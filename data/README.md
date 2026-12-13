@@ -36,7 +36,7 @@ official source.
 | 2016-71 | Investment Law | 35 |
 | 2016-48 | Banks and financial institutions | 198 |
 | 2018-52 | National business register | 64 |
-| Decree-law 2011-117 | Microfinance | 59 |
+| Decree-law 2011-117 | Microfinance | 58 |
 | 2000-83 | Electronic exchanges and commerce | 53 |
 | 2009-69 | Distribution commerce | 37 |
 
@@ -56,3 +56,15 @@ official source.
   by "?" (not inspected one by one; the cause is assumed to be the same). Any
   law added to the corpus must be scanned first.
 - Excluded after checking: law 2001-65 (repealed by law 2016-48, article 198) and law 2000-82 (only the promulgation text of a code).
+
+------------------------------------------------------------------------------
+
+## Cleaning applied by `src/parse_laws.py`
+- Folded headings of quoted laws become a marker line
+  `[نص مقتبس من تشريع آخر: الفصل N]` inside the article text.
+- Footnotes ("الأعمال التحضيرية" and its vote line) are removed (4 laws).
+- The closing tail of each law (publication sentence, date, signature) is
+  cut from the last article.
+- Decree-law 2011-117, article 59, contained only that tail, so it is
+  dropped: 58 indexable articles. Corpus v1 total: 465 articles.
+- Every removal is printed by the script and was reviewed by hand once.
