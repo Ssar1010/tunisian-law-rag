@@ -72,7 +72,8 @@ def parse_law(path):
             if current is not None and not is_real(n, suffix, last_n):
                 # Quoted heading of ANOTHER law: keep it as text of the real article.
                 folded.append((current["label"], label))
-                current["text"] += line + "\n"
+                # Marker instead of the raw heading, so nobody reads it as an article of THIS law.
+                current["text"] += f"[نص مقتبس من تشريع آخر: {label}]\n"
                 in_heading = False
                 continue
             first_text = m.group(2) + "\n" if m.re is FIRST_INLINE else ""
