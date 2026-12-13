@@ -55,6 +55,10 @@ official source.
   the 7 corpus laws, but 327 of the 591 Arabic files contain a digit followed
   by "?" (not inspected one by one; the cause is assumed to be the same). Any
   law added to the corpus must be scanned first.
+- Word spacing: glued words seen in terminal output were a display artifact.
+  Checked on decree-law 2011-117 (raw vs cleaned: no glued forms,
+  `src/check_known.py`). The other six laws were scanned for tokens of 15+
+  letters (`src/check_spacing.py`): none found.
 - Excluded after checking: law 2001-65 (repealed by law 2016-48, article 198) and law 2000-82 (only the promulgation text of a code).
 
 ------------------------------------------------------------------------------
