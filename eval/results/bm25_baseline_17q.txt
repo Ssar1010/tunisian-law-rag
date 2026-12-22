@@ -1,0 +1,14 @@
+﻿
+=== BM25, tokens: raw ===
+  all n=17  R@1=5/17  R@3=6/17  R@5=8/17  R@10=8/17  MRR=0.34
+   ar n= 9  R@1=5/9  R@3=6/9  R@5=8/9  R@10=8/9  MRR=0.64
+   fr n= 8  R@1=0/8  R@3=0/8  R@5=0/8  R@10=0/8  MRR=0.00
+  rank of the gold chunk per question (None = not retrieved):
+   q001:1, q002:None, q003:None, q004:1, q005:5, q007:1, q008:None, q009:None, q011:1, q012:None, q013:1, q014:234, q015:None, q016:3, q019:None, q020:None, q021:4
+
+=== BM25, tokens: norm ===
+  all n=17  R@1=5/17  R@3=6/17  R@5=8/17  R@10=8/17  MRR=0.34
+   ar n= 9  R@1=5/9  R@3=6/9  R@5=8/9  R@10=8/9  MRR=0.64
+   fr n= 8  R@1=0/8  R@3=0/8  R@5=0/8  R@10=0/8  MRR=0.00
+  rank of the gold chunk per question (None = not retrieved):
+   q001:1, q002:None, q003:None, q004:1, q005:5, q007:1, q008:None, q009:None, q011:1, q012:None, q013:1, q014:233, q015:None, q016:3, q019:None, q020:None, q021:4
