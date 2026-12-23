@@ -1,0 +1,14 @@
+﻿
+BAAI/bge-m3: chunks=465 mean=129 max=837 limit=8192 over_limit=0
+   law-2016-48#115: 837 tokens
+   law-2018-52#002: 760 tokens
+   law-2016-48#102: 585 tokens
+   law-2016-48#054: 532 tokens
+   law-2016-48#136: 479 tokens
+
+intfloat/multilingual-e5-large: chunks=465 mean=131 max=839 limit=512 over_limit=4
+   law-2016-48#115: 839 tokens
+   law-2018-52#002: 762 tokens
+   law-2016-48#102: 587 tokens
+   law-2016-48#054: 534 tokens
+   law-2016-48#136: 481 tokens
