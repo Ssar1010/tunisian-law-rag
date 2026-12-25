@@ -1,0 +1,9 @@
+﻿=== bge dense, article text only ===
+  all n=33  R@1=21/33  R@3=27/33  R@5=28/33  R@10=31/33  MRR=0.74
+   ar n=17  R@1=11/17  R@3=13/17  R@5=14/17  R@10=16/17  MRR=0.74
+   fr n=16  R@1=10/16  R@3=14/16  R@5=14/16  R@10=15/16  MRR=0.73
+  rank of the gold chunk per question:
+   q001:1, q002:1, q003:1, q004:1, q005:1, q007:1, q008:1, q009:1, q011:1, q012:1, q013:1, q014:1, q015:6, q016:4, q019:2, q020:1, q021:1, q022:1, q023:42, q024:3, q025:1, q026:1, q027:1, q028:2, q030:1, q031:7, q032:1, q033:3, q034:1, q035:20, q036:2, q037:3, q038:8
+
+top-1 score, answerable: min=0.525 mean=0.637 max=0.723
+top-1 score, unanswerable: min=0.479 max=0.700
