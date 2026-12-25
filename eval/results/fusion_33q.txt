@@ -1,0 +1,35 @@
+﻿
+bm25
+   all n=33  R@1= 7  R@3= 9  R@5=11  R@10=11  MRR=0.25
+    ar n=17  R@1= 7  R@3= 9  R@5=11  R@10=11  MRR=0.49
+    fr n=16  R@1= 0  R@3= 0  R@5= 0  R@10= 0  MRR=0.00
+
+e5
+   all n=33  R@1=19  R@3=28  R@5=31  R@10=31  MRR=0.72
+    ar n=17  R@1=11  R@3=14  R@5=16  R@10=16  MRR=0.77
+    fr n=16  R@1= 8  R@3=14  R@5=15  R@10=15  MRR=0.67
+
+bge
+   all n=33  R@1=21  R@3=27  R@5=28  R@10=31  MRR=0.74
+    ar n=17  R@1=11  R@3=13  R@5=14  R@10=16  MRR=0.74
+    fr n=16  R@1=10  R@3=14  R@5=14  R@10=15  MRR=0.73
+
+rrf bm25+e5 (planned)
+   all n=33  R@1=16  R@3=26  R@5=28  R@10=30  MRR=0.64
+    ar n=17  R@1= 9  R@3=13  R@5=13  R@10=15  MRR=0.65
+    fr n=16  R@1= 7  R@3=13  R@5=15  R@10=15  MRR=0.64
+
+rrf bm25+bge (planned)
+   all n=33  R@1=16  R@3=27  R@5=27  R@10=30  MRR=0.64
+    ar n=17  R@1= 8  R@3=13  R@5=13  R@10=15  MRR=0.61
+    fr n=16  R@1= 8  R@3=14  R@5=14  R@10=15  MRR=0.67
+
+rrf e5+bge (exploratory)
+   all n=33  R@1=20  R@3=29  R@5=30  R@10=32  MRR=0.73
+    ar n=17  R@1=12  R@3=15  R@5=16  R@10=16  MRR=0.79
+    fr n=16  R@1= 8  R@3=14  R@5=14  R@10=16  MRR=0.66
+
+rrf bm25+e5+bge (exploratory)
+   all n=33  R@1=15  R@3=27  R@5=28  R@10=32  MRR=0.63
+    ar n=17  R@1= 9  R@3=13  R@5=14  R@10=16  MRR=0.66
+    fr n=16  R@1= 6  R@3=14  R@5=14  R@10=16  MRR=0.60
