@@ -1,0 +1,66 @@
+﻿max_position_embeddings: 8194 -> max_length used: 1024
+  q001 done (23 s)
+  q002 done (44 s)
+  q003 done (75 s)
+  q004 done (105 s)
+  q005 done (140 s)
+  q006 done (175 s)
+  q007 done (210 s)
+  q008 done (241 s)
+  q009 done (267 s)
+  q010 done (298 s)
+  q011 done (336 s)
+  q012 done (375 s)
+  q013 done (405 s)
+  q014 done (434 s)
+  q015 done (450 s)
+  q016 done (486 s)
+  q017 done (525 s)
+  q018 done (561 s)
+  q019 done (600 s)
+  q020 done (624 s)
+  q021 done (647 s)
+  q022 done (670 s)
+  q023 done (692 s)
+  q024 done (730 s)
+  q025 done (763 s)
+  q026 done (781 s)
+  q027 done (798 s)
+  q028 done (828 s)
+  q029 done (870 s)
+  q030 done (886 s)
+  q031 done (915 s)
+  q032 done (939 s)
+  q033 done (981 s)
+  q034 done (1017 s)
+  q035 done (1054 s)
+  q036 done (1089 s)
+  q037 done (1115 s)
+  q038 done (1152 s)
+  q039 done (1189 s)
+  q040 done (1221 s)
+reranked 400 pairs in 1221 s (3.05 s per pair)
+
+=== e5 alone (regression test: must equal the committed result) ===
+  all n=33  R@1=19  R@3=28  R@5=31  R@10=31  MRR=0.72
+   ar n=17  R@1=11  R@3=14  R@5=16  R@10=16  MRR=0.77
+   fr n=16  R@1= 8  R@3=14  R@5=15  R@10=15  MRR=0.67
+
+=== e5 + reranker on the top 10 ===
+  all n=33  R@1=25  R@3=31  R@5=31  R@10=31  MRR=0.85
+   ar n=17  R@1=12  R@3=16  R@5=16  R@10=16  MRR=0.83
+   fr n=16  R@1=13  R@3=15  R@5=15  R@10=15  MRR=0.88
+  rank of the gold chunk after reranking:
+   q001:1, q002:1, q003:1, q004:1, q005:1, q007:1, q008:1, q009:1, q011:1, q012:1, q013:1, q014:1, q015:1, q016:2, q019:1, q020:36, q021:1, q022:1, q023:22, q024:1, q025:2, q026:1, q027:1, q028:2, q030:1, q031:1, q032:2, q033:1, q034:1, q035:1, q036:1, q037:2, q038:2
+
+vs e5 alone: better on 10 questions, worse on 1, same on 22
+
+best reranker score, answerable: min=-4.09 mean=1.16 max=5.79
+best reranker score, unanswerable:
+   q006: 4.32
+   q010: 5.39
+   q017: -1.55
+   q018: -7.47
+   q029: -3.10
+   q039: 0.50
+   q040: -3.50
