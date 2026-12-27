@@ -27,6 +27,8 @@ generation or app yet.
   `src/heldout_eval.py`): BM25, intfloat/multilingual-e5-large, BAAI/bge-m3,
   reciprocal rank fusion and the reranker BAAI/bge-reranker-v2-m3, all on the
   article text only. Raw results are in `eval/results/`.
+  - **Experiment log** (`docs/EXPERIMENTS.md`): one line per experiment with
+  its result file, commit and decision.
 
 ## Results on the 33 development questions
 Gold article ranked in the top k (counts out of 33) and MRR.
