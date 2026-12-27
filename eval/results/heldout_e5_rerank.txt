@@ -1,0 +1,27 @@
+
+=== HELD-OUT TEST (20 new questions, 16 with an answer) ===
+pipeline: intfloat/multilingual-e5-large first search, top 10 sorted by BAAI/bge-reranker-v2-m3
+sanity check: largest difference with the saved e5 question vectors = 0.000000
+
+=== e5 alone ===
+  all n=16  R@1=13  R@3=14  R@5=14  R@10=15  MRR=0.86
+   ar n= 8  R@1= 7  R@3= 8  R@5= 8  R@10= 8  MRR=0.94
+   fr n= 8  R@1= 6  R@3= 6  R@5= 6  R@10= 7  MRR=0.77
+
+=== e5 + reranker on the top 10 ===
+  all n=16  R@1=14  R@3=15  R@5=15  R@10=15  MRR=0.91
+   ar n= 8  R@1= 8  R@3= 8  R@5= 8  R@10= 8  MRR=1.00
+   fr n= 8  R@1= 6  R@3= 7  R@5= 7  R@10= 7  MRR=0.82
+
+rank of the right article (e5 alone -> after reranker):
+   q101:1->1, q102:1->1, q103:1->1, q104:1->1, q105:1->1, q106:1->1, q107:7->1, q108:1->1, q109:1->1, q110:2->1, q111:24->24, q112:1->1, q113:1->2, q114:1->1, q115:1->1, q116:1->1
+
+vs e5 alone: better on 2, worse on 1, same on 13
+right article inside the e5 top 10 for 15 of 16 questions (the reranker can only reorder these)
+
+questions with NO answer in the laws (information only, no threshold is chosen here):
+   q117: best reranker score 0.47, best article law-2016-71#004, listed as related: True
+   q118: best reranker score -5.28, best article law-2000-83#012, listed as related: True
+   q119: best reranker score -1.21, best article law-2016-48#074, listed as related: False
+   q120: best reranker score -4.86, best article law-2016-48#075, listed as related: False
+best reranker score on questions with an answer: min -4.14, max 8.54
