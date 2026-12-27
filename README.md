@@ -126,9 +126,26 @@ generation step, and will be measured there.
 - Licence of the source texts is unverified; the texts are not included in
   this repository. See `data/README.md`.
 - Only the Arabic text published in the Journal Officiel (JORT) is authentic.
-- The repository does not yet document how to rebuild the environment from
-  scratch (`requirements.txt` is out of date; PyTorch was installed from the
-  CPU index).
+- The setup steps below were written from our own installation history. They
+  were not tested on a clean machine.
+
+## Setup (Windows, Python 3.12)
+The source texts are not in this repository (see `data/README.md`). The
+scripts expect them in a folder `../tn-source` next to this project. Run all
+commands from the project folder.
+
+1. `python -m venv .venv`, then activate it.
+2. `pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu`
+   (CPU build of PyTorch, installed first).
+3. `pip install -r requirements.txt`
+4. Get the source texts yourself, after checking their licence:
+   `git clone --depth 1 https://github.com/LawCodex/tn.git ../tn-source`
+5. `python src/parse_laws.py`, then `python src/build_chunks.py`.
+6. `python src/fetch_model.py intfloat/multilingual-e5-large --go`, then
+   `python src/encode_dense.py e5`.
+7. Experiments: `python src/bm25_baseline.py`, `python src/score_dense.py e5`.
+   The reranker needs `python src/fetch_model.py BAAI/bge-reranker-v2-m3 --go`
+   before `python src/rerank_eval.py`.  
 
 ## Disclaimer
 This project is not legal advice.
