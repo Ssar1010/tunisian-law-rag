@@ -3,9 +3,10 @@
 A bilingual (Arabic/French) RAG assistant for Tunisian law. Goal: answer
 questions, cite the exact article, and refuse when the corpus has no answer.
 
-**Status: work in progress.** The data pipeline, the evaluation set and the
+**Status: work in progress.** The data pipeline, two evaluation sets and the
 retrieval experiments (BM25, two multilingual embedding models, rank fusion,
-a reranker) exist. There is no LLM answer generation or app yet.
+a reranker) exist, and a held-out test was run once. There is no LLM answer
+generation or app yet.
 
 ## What exists
 - **Data pipeline** (`src/parse_laws.py`, `src/build_chunks.py`): parses 7
@@ -15,16 +16,19 @@ a reranker) exist. There is no LLM answer generation or app yet.
   they cannot be cited as articles of the law itself.
 - **Data audit** (`data/README.md`): source, unverified licence status,
   repealed or excluded laws, and known issues.
-- **Evaluation set** (`eval/questions.jsonl`): 40 hand-written questions
-  (21 Arabic, 19 French; 33 answerable, 7 not answerable from the corpus).
-  Each answerable question has one gold article, checked by a script.
+- **Development questions** (`eval/questions.jsonl`): 40 hand-written
+  questions (21 Arabic, 19 French; 33 answerable, 7 not answerable from the
+  corpus). Each answerable question has one gold article, checked by a script.
+- **Held-out questions** (`eval/heldout_questions.jsonl`): 20 more questions
+  (10 Arabic, 10 French; 16 answerable, 4 not answerable), committed before
+  any retrieval was run on them (commits d856e77 and f5c3792).
 - **Retrieval experiments** (`src/bm25_baseline.py`, `src/encode_dense.py`,
-  `src/score_dense.py`, `src/fusion_eval.py`, `src/rerank_eval.py`): BM25,
-  intfloat/multilingual-e5-large, BAAI/bge-m3, reciprocal rank fusion and the
-  reranker BAAI/bge-reranker-v2-m3, all on the article text only. Raw results
-  are in `eval/results/`.
+  `src/score_dense.py`, `src/fusion_eval.py`, `src/rerank_eval.py`,
+  `src/heldout_eval.py`): BM25, intfloat/multilingual-e5-large, BAAI/bge-m3,
+  reciprocal rank fusion and the reranker BAAI/bge-reranker-v2-m3, all on the
+  article text only. Raw results are in `eval/results/`.
 
-## Retrieval results (33 answerable questions)
+## Results on the 33 development questions
 Gold article ranked in the top k (counts out of 33) and MRR.
 
 | Method | R@1 | R@3 | R@5 | MRR | MRR Arabic (17) | MRR French (16) |
@@ -53,13 +57,11 @@ Gold article ranked in the top k (counts out of 33) and MRR.
   top 10 of e5.
 - Cost of the reranker: 1.18 s per question-article pair in one full run on
   an 8 GB CPU laptop, so about 12 s per question with 10 candidates.
-- Provisional pipeline: e5-large first stage + reranker. To be confirmed on a
-  held-out batch of new questions.
 - The questions were written to avoid the articles' wording, which favours
   embeddings. The value of BM25 for exact terms (law names, rare words) is
-  not tested by this set.
+  not tested by these sets.
 - With 33 questions, one question moves a score by about 3 points; differences
-  of one or two questions are noise. These questions were also looked at many
+  of one or two questions are noise. These questions were looked at many
   times, so the numbers are likely a little optimistic.
 - Each question has a single gold article; another article may also answer it.
 - Questions 1-21 were written before any retrieval was run. Questions 22-40
@@ -69,26 +71,53 @@ Gold article ranked in the top k (counts out of 33) and MRR.
 - Encoding the 465 articles on an 8 GB CPU laptop took 267 s (e5) and 771 s
   (BGE-M3), one run each.
 - The 4 chunks longer than 512 tokens (of 465) are cut by e5. None of them is
-  a gold or related chunk of the current questions.
+  a gold or related chunk of the development questions.
+
+## Held-out test (run once)
+The 20 held-out questions were committed before any retrieval was run on
+them. The pipeline was then frozen (e5-large first stage, reranker on the top
+10) and run one time. Nothing was changed afterwards.
+
+| 16 answerable held-out questions | R@1 | R@3 | R@10 | MRR |
+|---|---|---|---|---|
+| e5 alone | 13 | 14 | 15 | 0.86 |
+| e5 + reranker | 14 | 15 | 15 | 0.91 |
+
+- With the reranker, the right article is first for 14 of 16 questions
+  (Arabic 8 of 8, French 6 of 8) and in the top 3 for 15 of 16.
+- One question (q111) is missed by both: its article was 24th in the e5 list,
+  outside the top 10 given to the reranker. The cause was not investigated.
+- The reranker changed the rank of only 3 questions (better on 2, worse on
+  1). On the 33 development questions its gain was larger (R@1 from 19 to
+  25). The gain is not confirmed on the held-out set.
+- With 16 questions, one question is about 6 points. Treat the result as a
+  rough indication, not as a precise accuracy.
+- The held-out score is higher than the development score. We did not check
+  why; the new questions may simply be easier. The same person wrote both
+  sets.
+- The held-out questions are now used. A new experiment needs a new batch of
+  unseen questions.
 
 ## Refusal: open problem
 The top-1 cosine score does not separate answerable from unanswerable
 questions for either model (e5: answerable 0.782-0.889, unanswerable
 0.771-0.878; BGE-M3: answerable 0.525-0.723, unanswerable 0.479-0.700). With
 e5, a threshold set below the lowest answerable score would catch only 2 of
-the 7 unanswerable questions. The best reranker score does not solve it
-either: a threshold below the lowest answerable score (-4.09) would catch 1
-of 7. Several unanswerable questions retrieve the right article but ask for a
-figure that a government decree, absent from the corpus, defines. Refusal
-will have to come from the answer generation step, and will be measured
-there.
+the 7 development questions without an answer. The best reranker score does
+not solve it either: on the development set a threshold below the lowest
+answerable score (-4.09) would catch 1 of 7, and on the held-out set (best
+scores of the 4 unanswerable questions from -5.28 to 0.47, lowest answerable
+best score -4.14) it would catch 2 of 4. Several unanswerable questions
+retrieve the right article but ask for a figure that a government decree,
+absent from the corpus, defines. Refusal will have to come from the answer
+generation step, and will be measured there.
 
 ## Planned
-- Freeze the retrieval configuration, then write a held-out batch of new
-  questions, run it once, and report that result.
-- Complete the evaluation set (target: 50 answerable + 10 unanswerable).
-- LLM answers that cite the article and refuse when the corpus has no answer.
+- Choose a free LLM, test its Arabic quality, and build answers that cite the
+  article and refuse when the corpus has no answer.
+- Measure citation correctness, refusal accuracy and faithfulness.
 - Streamlit app (chat page + evaluation page), deployed on Hugging Face Spaces.
+- Any new retrieval experiment will use a new batch of unseen questions.
 
 ## Limits
 - The texts are laws as originally published, not consolidated, and stop
