@@ -1,0 +1,11 @@
+q001 ar answerable=True | found=True gold_in_context=True gold_cited=True bad_ids=0 | cited=['law-2018-20#008'] | 2.0 s | tokens 890+107
+q004 ar answerable=True | found=True gold_in_context=True gold_cited=True bad_ids=0 | cited=['law-2018-20#010'] | 1.3 s | tokens 697+76
+q007 ar answerable=True | found=True gold_in_context=True gold_cited=True bad_ids=0 | cited=['law-2016-48#032'] | 6.0 s | tokens 741+58
+q003 fr answerable=True | found=True gold_in_context=True gold_cited=True bad_ids=0 | cited=['law-2018-20#003'] | 1.3 s | tokens 935+99
+q008 fr answerable=True | found=True gold_in_context=True gold_cited=True bad_ids=0 | cited=['law-2016-48#153'] | 1.3 s | tokens 599+82
+q006 ar answerable=False | found=False refused=True bad_ids=0 | cited=['law-2018-20#003'] | 1.0 s | tokens 1051+77
+q018 fr answerable=False | found=False refused=True bad_ids=0 | cited=[] | 1.6 s | tokens 825+47
+
+with an answer: 5 | found: 5 | gold article cited: 5
+without an answer: 2 | refused correctly: 2
+invented article ids: 0 | failed calls: 0

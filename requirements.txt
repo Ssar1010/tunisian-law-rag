@@ -8,3 +8,5 @@ sentencepiece==0.2.3
 sentence-transformers==6.3.0
 huggingface-hub==2.8.0
 torch==2.16.0
+openai==3.76.1
+python-dotenv==1.2.5
