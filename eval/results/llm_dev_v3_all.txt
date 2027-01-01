@@ -1,0 +1,48 @@
+q001 ar answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2018-20#008'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 5.6 s | tokens 1160+148
+q002 fr answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2018-20#009'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=True | 1.2 s | tokens 1136+126
+q003 fr answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2018-20#003'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=True | 1.4 s | tokens 1205+146
+q004 ar answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2018-20#010'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.1 s | tokens 967+119
+q005 ar answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2018-20#019'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.2 s | tokens 1229+117
+q006 ar answerable=False | found=False refused=True | cited=['law-2018-20#003'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.2 s | tokens 1321+106
+q007 ar answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2016-48#032'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.2 s | tokens 1011+83
+q008 fr answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2016-48#153'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.3 s | tokens 869+106
+q009 fr answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2016-48#183', 'law-2016-48#024'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.2 s | tokens 1048+201
+q010 ar answerable=False | found=False refused=True | cited=['law-2016-48#152'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.4 s | tokens 1303+118
+q011 ar answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2018-52#054'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 0.9 s | tokens 795+114
+q012 fr answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2018-52#007'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.1 s | tokens 1365+126
+q013 ar answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2009-69#015'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.2 s | tokens 879+162
+q014 ar answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2000-83#040'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 0.8 s | tokens 938+139
+q015 fr answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2000-83#006'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.6 s | tokens 930+202
+q016 ar answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2016-71#019'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.2 s | tokens 1369+161
+q017 ar answerable=False | found=False refused=True | cited=['law-2016-71#019'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.2 s | tokens 1551+123
+q018 fr answerable=False | found=False refused=True | cited=[] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.0 s | tokens 1095+42
+q019 fr answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2016-71#016'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=True | 1.2 s | tokens 1505+90
+q020 fr answerable=True | found=False gold_in_prompt=False gold_cited=False | cited=['decree-law-2011-117#022'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.1 s | tokens 761+145
+q021 ar answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2009-69#002'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.1 s | tokens 1037+215
+q022 fr answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['decree-law-2011-117#025', 'decree-law-2011-117#014'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.3 s | tokens 933+192
+q023 ar answerable=True | found=True gold_in_prompt=False gold_cited=False | cited=['decree-law-2011-117#024', 'decree-law-2011-117#053'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=True | 1.6 s | tokens 1213+222
+q024 fr answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['decree-law-2011-117#030'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.5 s | tokens 1211+120
+q025 ar answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['decree-law-2011-117#011', 'decree-law-2011-117#012'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.6 s | tokens 1316+247
+q026 ar answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2009-69#004'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.1 s | tokens 953+117
+q027 fr answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2009-69#036'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.2 s | tokens 825+117
+q028 ar answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2009-69#023'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.5 s | tokens 1236+191
+q029 ar answerable=False | found=False refused=True | cited=[] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.0 s | tokens 924+114
+q030 fr answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2000-83#026'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.1 s | tokens 856+105
+q031 ar answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2000-83#042'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.1 s | tokens 919+157
+q032 fr answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2000-83#009', 'law-2000-83#011'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.3 s | tokens 1072+117
+q033 fr answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2018-52#004'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.0 s | tokens 951+125
+q034 ar answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2018-52#016'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.2 s | tokens 1253+131
+q035 fr answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2018-52#038'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=True | 0.8 s | tokens 1075+120
+q036 ar answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2016-71#003'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.4 s | tokens 1307+142
+q037 fr answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2016-71#002', 'law-2016-71#007'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=True | 1.2 s | tokens 805+183
+q038 ar answerable=True | found=True gold_in_prompt=True gold_cited=True | cited=['law-2016-71#018'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.0 s | tokens 1462+182
+q039 fr answerable=False | found=False refused=True | cited=['law-2016-71#016'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.1 s | tokens 1457+122
+q040 fr answerable=False | found=False refused=True | cited=[] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.1 s | tokens 1266+39
+
+prompt v3 (e2049569) | model gemini-3.1-flash-lite | 3 articles per question | 2027-01-01
+with an answer: 33 | right article in the prompt: 31 | found: 32 | right article cited: 31 (when it was in the prompt: 31 of 31)
+with an answer but the right article NOT in the prompt: 2 | of these, the model said not found: 1
+without an answer: 7 | refused: 7
+answers with a number that is not in the prompt (check by hand): 0
+answers that may miss a decree note (check by hand): 6
+invented article ids: 0 | answers in the wrong language: 0 | failed calls: 0
