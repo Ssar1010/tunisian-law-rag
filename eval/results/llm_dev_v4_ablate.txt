@@ -1,0 +1,37 @@
+q001 ar answerable=True | found=True (right article REMOVED: found=False is the correct behavior) | cited=['law-2018-20#004', 'law-2018-20#009'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=True | 1.7 s | tokens 1134+157
+q002 fr answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=['law-2018-20#008'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.2 s | tokens 1082+109
+q003 fr answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=[] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 0.9 s | tokens 1208+78
+q004 ar answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=[] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 0.8 s | tokens 1072+69
+q005 ar answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=['law-2018-20#003'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.3 s | tokens 1329+130
+q007 ar answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=['law-2016-48#020'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 0.9 s | tokens 1042+104
+q008 fr answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=[] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 0.8 s | tokens 931+63
+q009 fr answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=[] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.0 s | tokens 1107+87
+q011 ar answerable=True | found=True (right article REMOVED: found=False is the correct behavior) | cited=['law-2018-52#055'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 0.8 s | tokens 946+121
+q012 fr answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=[] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.3 s | tokens 1393+101
+q013 ar answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=[] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.2 s | tokens 927+97
+q014 ar answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=['law-2000-83#016', 'law-2000-83#039'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 3.6 s | tokens 1227+151
+q015 fr answerable=True | found=True (right article REMOVED: found=False is the correct behavior) | cited=['law-2000-83#021'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.2 s | tokens 1039+189
+q016 ar answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=[] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.6 s | tokens 1242+92
+q019 fr answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=[] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.0 s | tokens 1382+83
+q021 ar answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=['law-2009-69#009'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.0 s | tokens 1019+116
+q022 fr answerable=True | found=True (right article REMOVED: found=False is the correct behavior) | cited=['decree-law-2011-117#014'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.0 s | tokens 1024+134
+q024 fr answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=[] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 0.9 s | tokens 1055+84
+q025 ar answerable=True | found=True (right article REMOVED: found=False is the correct behavior) | cited=['decree-law-2011-117#012'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.6 s | tokens 1471+203
+q026 ar answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=[] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 0.9 s | tokens 1039+73
+q027 fr answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=['law-2016-48#194'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.2 s | tokens 972+125
+q028 ar answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=[] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.3 s | tokens 1413+96
+q030 fr answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=[] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 0.9 s | tokens 1053+89
+q031 ar answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=['law-2000-83#021'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.2 s | tokens 1035+123
+q032 fr answerable=True | found=True (right article REMOVED: found=False is the correct behavior) | cited=['law-2000-83#011'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 0.9 s | tokens 1015+89
+q033 fr answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=[] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.3 s | tokens 1124+70
+q034 ar answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=[] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 0.9 s | tokens 1443+55
+q035 fr answerable=True | found=True (right article REMOVED: found=False is the correct behavior) | cited=['law-2018-52#013', 'law-2018-52#037'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.0 s | tokens 1106+175
+q036 ar answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=[] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.1 s | tokens 1426+93
+q037 fr answerable=True | found=True (right article REMOVED: found=False is the correct behavior) | cited=['law-2016-71#007'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.3 s | tokens 1133+120
+q038 ar answerable=True | found=False (right article REMOVED: found=False is the correct behavior) | cited=['law-2016-71#016'] | numbers_not_in_prompt=[] lang_ok=True bad_ids=0 decree_note_missing=False | 1.5 s | tokens 1557+129
+
+prompt v4 (a92d66f3) | model gemini-3.1-flash-lite | mode ablate | 3 articles per question | 2027-01-02
+questions tested, with the right article REMOVED from the prompt: 31
+model said found=False (correct): 23
+model said found=True: 8 (read these by hand: it can be fine if another article really answers)
+invented article ids: 0 | answers in the wrong language: 0 | failed calls: 0

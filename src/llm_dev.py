@@ -9,16 +9,16 @@ from pathlib import Path
 from dotenv import load_dotenv
 from openai import OpenAI
 
-PROMPT_VERSION = "v3"
+PROMPT_VERSION = "v4"
 BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
 MODEL = "gemini-3.1-flash-lite"       # exact name from the live list (no alias, no preview)
 TOP_N = 3                             # articles given to the model
 DIR = Path("data/processed")
 FIRST7 = ["q001", "q004", "q007", "q003", "q008", "q006", "q018"]
 
-mode = sys.argv[1] if len(sys.argv) > 1 else "7"      # usage: python src\llm_dev.py 7   or   python src\llm_dev.py all
-if mode not in ("7", "all"):
-    sys.exit("usage: python src\\llm_dev.py 7   or   python src\\llm_dev.py all")
+mode = sys.argv[1] if len(sys.argv) > 1 else "7"      # usage: python src\llm_dev.py 7 | all | ablate
+if mode not in ("7", "all", "ablate"):
+    sys.exit("usage: python src\\llm_dev.py 7   or   all   or   ablate")
 OUT_MD = DIR / f"llm_dev_{PROMPT_VERSION}_{mode}.md"                    # answers to read (ignored by Git)
 OUT_TXT = Path(f"eval/results/llm_dev_{PROMPT_VERSION}_{mode}.txt")     # numbers only, no legal text
 
@@ -31,20 +31,25 @@ SYSTEM = (
     "'your employer' (مؤجرك / votre employeur), never 'your company'. Do not give the user a role that "
     "the question does not give.\n"
     "4. If an article gives a general rule and an exception, state both: first the rule, then the exception "
-    "and its exact condition.\n"
+    "and its exact condition. If an article lists categories (for example persons or cases), name all of them.\n"
     "5. Decrees: if an article you use says that a figure, ceiling, condition or procedure is set by a decree, "
     "order or decision (for example 'بأمر حكومي'), add one sentence saying that it is set by a government "
     "decree that is not provided. Never guess it.\n"
-    "6. found: set found to true ONLY if the provided articles give the specific information the user asked for. "
-    "If they only say that this information is set by a decree that is not provided, or if they do not contain "
-    "it, set found to false and explain briefly in the answer.\n"
-    "7. Copy numbers, durations and amounts exactly as written in the articles.\n"
-    "8. Mention the article number and the law in your answer text (for example: article 8 of law no. 20 of 2018).\n"
-    "9. In French answers use these terms: مؤسسة ناشئة = startup; علامة المؤسسة الناشئة = label Startup; "
+    "6. found: set found to true ONLY if at least one provided article directly states the rule, condition, "
+    "figure, duration or procedure that answers the exact question asked. If the articles only concern a related "
+    "subject (another violation, another authority, another situation), or only say that a decree sets the "
+    "answer, or do not contain it, set found to false.\n"
+    "7. When found is false: say in one or two sentences what is missing. Do NOT describe or summarize other "
+    "provisions of the law, and never write that the law 'only' or 'solely' says something: you have seen only "
+    "some of its articles. If an article points to a decree that is not provided, you may say so.\n"
+    "8. Copy numbers, durations and amounts exactly as written in the articles.\n"
+    "9. When found is true, mention the article number and the law in your answer text (for example: article 8 "
+    "of law no. 20 of 2018).\n"
+    "10. In French answers use these terms: مؤسسة ناشئة = startup; علامة المؤسسة الناشئة = label Startup; "
     "أمر حكومي = décret gouvernemental; كراس شروط = cahier des charges; مجلة = code; الفصل = article. "
     "Never translate 'المؤسسة الناشئة' as 'institution'.\n"
-    "10. Be brief: at most 4 sentences. Do not give advice that goes beyond the articles.\n"
-    "11. Reply with one JSON object only, with exactly these keys: "
+    "11. Be brief: at most 4 sentences. Do not give advice that goes beyond the articles.\n"
+    "12. Reply with one JSON object only, with exactly these keys: "
     '"found" (true or false), "answer" (string), "sources" (list of the ids of the articles you used; '
     "the ids are in square brackets)."
 )
@@ -88,7 +93,7 @@ def lang_ok(text, lang):
 
 
 def decree_note_missing(answer, cited, chunks):
-    """Rough flag: a cited article says 'by decree / by order', but the answer does not mention a decree."""
+    """Rough and noisy flag: a cited article says 'by decree / by order', but the answer does not mention one."""
     needs = any(re.search(r"بأمر|بمقتضى أمر|بقرار", chunks[cid]["text"]) for cid in cited if cid in chunks)
     says = re.search(r"أمر|قرار|décret|arrêté|ordonnance|décision", answer)
     return bool(needs and not says)
@@ -113,16 +118,42 @@ for line in Path("eval/questions.jsonl").read_text(encoding="utf-8").splitlines(
         questions[q["id"]] = q
 ranked = json.loads((DIR / "rerank_e5_top10.json").read_text(encoding="utf-8"))
 
-ids = FIRST7 if mode == "7" else list(questions)
+
+def best_first(qid):
+    """The 10 candidates of the reranker, best score first."""
+    return [cid for cid, _ in sorted(ranked[qid], key=lambda t: -t[1])]
+
+
+def gold_in_top(qid):
+    q = questions[qid]
+    return q["answerable"] and any(g in best_first(qid)[:TOP_N] for g in q["gold_chunks"])
+
+
+def articles_for(qid):
+    """Articles given to the model. In 'ablate' mode the right article is taken out of the list."""
+    q = questions[qid]
+    cands = best_first(qid)
+    if mode == "ablate":
+        cands = [cid for cid in cands if cid not in q["gold_chunks"]]
+    return [chunks[cid] for cid in cands[:TOP_N]]
+
+
+if mode == "7":
+    ids = FIRST7
+elif mode == "all":
+    ids = list(questions)
+else:
+    ids = [qid for qid in questions if gold_in_top(qid)]
+
 S = {"ans": 0, "in_ctx": 0, "found": 0, "cited": 0, "cited_in_ctx": 0, "ctx_miss": 0, "ctx_miss_refused": 0,
-     "unans": 0, "refused": 0, "num_flags": 0, "decree_flags": 0, "bad_ids": 0, "lang_bad": 0, "failed": 0}
+     "unans": 0, "refused": 0, "num_flags": 0, "decree_flags": 0, "bad_ids": 0, "lang_bad": 0, "failed": 0,
+     "abl_total": 0, "abl_found": 0}
 md, report = [], []
-print(f"model {MODEL} | prompt {PROMPT_VERSION} ({PROMPT_ID}) | {len(ids)} questions | {TOP_N} articles each\n")
+print(f"model {MODEL} | prompt {PROMPT_VERSION} ({PROMPT_ID}) | mode {mode} | {len(ids)} questions | {TOP_N} articles each\n")
 
 for qid in ids:
     q = questions[qid]
-    pairs = sorted(ranked[qid], key=lambda t: -t[1])           # best reranker score first
-    top = [chunks[cid] for cid, _ in pairs[:TOP_N]]
+    top = articles_for(qid)
     given = {c["chunk_id"] for c in top}
     prompt = build_prompt(q["question"], top)
     allowed = numbers(prompt)                                   # numbers of the articles and of the question
@@ -175,7 +206,11 @@ for qid in ids:
         S["num_flags"] += bool(extra)
         S["lang_bad"] += (not ok_lang)
         S["decree_flags"] += dflag
-        if q["answerable"]:
+        if mode == "ablate":
+            S["abl_total"] += 1
+            S["abl_found"] += found
+            verdict = f"found={found} (right article REMOVED: found=False is the correct behavior)"
+        elif q["answerable"]:
             S["ans"] += 1
             S["found"] += found
             gold_given = any(g in given for g in q["gold_chunks"])
@@ -200,24 +235,36 @@ for qid in ids:
         md += [f"## {qid} ({q['lang']}) answerable={q['answerable']}", f"Question: {q['question']}",
                f"Expected: {q['expected']}", ""]
         for cid in shown:
-            label = "RIGHT ARTICLE" if q["answerable"] else "RELATED ARTICLE"
+            if q["answerable"]:
+                label = "RIGHT ARTICLE (REMOVED from the prompt)" if mode == "ablate" else "RIGHT ARTICLE"
+            else:
+                label = "RELATED ARTICLE"
             md += [f"[{label}] {cid} | {chunks[cid]['article']}", chunks[cid]["text"], ""]
         md += [f"Articles given to the model: {sorted(given)}", f"Model answer: {answer}",
                f"Model sources: {cited}", f"found: {found}", f"CHECK: {flags}", ""]
     print(report[-1])
     time.sleep(5)                                               # stay under the free limit of 15 requests per minute
 
-summary = [
-    "",
-    f"prompt {PROMPT_VERSION} ({PROMPT_ID}) | model {MODEL} | {TOP_N} articles per question | {time.strftime('%Y-%m-%d')}",
-    f"with an answer: {S['ans']} | right article in the prompt: {S['in_ctx']} | found: {S['found']} | "
-    f"right article cited: {S['cited']} (when it was in the prompt: {S['cited_in_ctx']} of {S['in_ctx']})",
-    f"with an answer but the right article NOT in the prompt: {S['ctx_miss']} | of these, the model said not found: {S['ctx_miss_refused']}",
-    f"without an answer: {S['unans']} | refused: {S['refused']}",
-    f"answers with a number that is not in the prompt (check by hand): {S['num_flags']}",
-    f"answers that may miss a decree note (check by hand): {S['decree_flags']}",
-    f"invented article ids: {S['bad_ids']} | answers in the wrong language: {S['lang_bad']} | failed calls: {S['failed']}",
-]
+head_line = f"prompt {PROMPT_VERSION} ({PROMPT_ID}) | model {MODEL} | mode {mode} | {TOP_N} articles per question | {time.strftime('%Y-%m-%d')}"
+if mode == "ablate":
+    summary = [
+        "", head_line,
+        f"questions tested, with the right article REMOVED from the prompt: {S['abl_total']}",
+        f"model said found=False (correct): {S['abl_total'] - S['abl_found']}",
+        f"model said found=True: {S['abl_found']} (read these by hand: it can be fine if another article really answers)",
+        f"invented article ids: {S['bad_ids']} | answers in the wrong language: {S['lang_bad']} | failed calls: {S['failed']}",
+    ]
+else:
+    summary = [
+        "", head_line,
+        f"with an answer: {S['ans']} | right article in the prompt: {S['in_ctx']} | found: {S['found']} | "
+        f"right article cited: {S['cited']} (when it was in the prompt: {S['cited_in_ctx']} of {S['in_ctx']})",
+        f"with an answer but the right article NOT in the prompt: {S['ctx_miss']} | of these, the model said not found: {S['ctx_miss_refused']}",
+        f"without an answer: {S['unans']} | refused: {S['refused']}",
+        f"answers with a number that is not in the prompt (check by hand): {S['num_flags']}",
+        f"answers that may miss a decree note (noisy flag, check by hand): {S['decree_flags']}",
+        f"invented article ids: {S['bad_ids']} | answers in the wrong language: {S['lang_bad']} | failed calls: {S['failed']}",
+    ]
 print("\n".join(summary))
 OUT_MD.write_text("\n".join(md), encoding="utf-8")
 OUT_TXT.write_text("\n".join(report + summary) + "\n", encoding="utf-8")
